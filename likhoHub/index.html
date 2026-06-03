@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>LikhoHub — Where Ideas Find Their Voice</title>
+<link rel="stylesheet" href="index.css">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet"/>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav">
+  <div class="nav-logo" onclick="go('home')">Likho<span>Hub</span></div>
+  <div class="nav-right">
+    <div id="guestNav" style="display:flex;gap:6px">
+      <button class="nbtn" onclick="go('login')">Login</button>
+      <button class="nbtn pri" onclick="go('register')">Sign Up</button>
+    </div>
+    <div id="authBar">
+      <button class="nbtn pri" onclick="go('write')">✍ Write</button>
+      <div class="av-sm" id="navAv" onclick="go('profile')" title="View Profile">U</div>
+      <span id="navName" style="color:rgba(255,255,255,.75);cursor:pointer" onclick="go('profile')"></span>
+      <button class="lout-btn" onclick="doLogout()">Logout</button>
+    </div>
+  </div>
+</nav>
+
+<div class="toast" id="toast"></div>
+
+<!-- HOME -->
+<div class="page on" id="pg-home">
+  <div class="hero">
+    <h1>Where Ideas Find <em>Their Voice</em></h1>
+    <p>Read stories that matter. Write thoughts that last.</p>
+    <div class="hero-btns">
+      <button class="hbtn solid" onclick="go('register')">Start Writing Free</button>
+      <button class="hbtn outline" onclick="document.getElementById('anchor').scrollIntoView({behavior:'smooth'})">Explore Posts ↓</button>
+    </div>
+  </div>
+  <div class="posts-wrap" id="anchor">
+    <div class="top-bar">
+      <span class="sec-title">Latest Stories</span>
+      <span class="badge" id="cntBadge">0 posts</span>
+    </div>
+    <div class="search-row">
+      <input type="text" id="srch" placeholder="🔍  Search posts…" oninput="debouncedSearch()">
+    </div>
+    <div class="grid" id="grid"></div>
+  </div>
+</div>
+
+<!-- LOGIN -->
+<div class="page" id="pg-login">
+  <div class="auth-wrap">
+    <div class="auth-box">
+      <h2>Welcome Back</h2>
+      <p class="sub">Log in to your LikhoHub account</p>
+      <div class="fg">
+        <label>Email</label>
+        <input type="email" id="lEmail" placeholder="you@email.com">
+        <div class="ferr" id="lEmailE">Enter a valid email</div>
+      </div>
+      <div class="fg">
+        <label>Password</label>
+        <input type="password" id="lPass" placeholder="Your password">
+        <div class="ferr" id="lPassE">Password is required</div>
+      </div>
+      <button class="sbtn" id="loginBtn" onclick="doLogin()">Log In →</button>
+      <div class="sw">New here? <a onclick="go('register')">Create account</a></div>
+    </div>
+  </div>
+</div>
+
+<!-- REGISTER -->
+<div class="page" id="pg-register">
+  <div class="auth-wrap">
+    <div class="auth-box">
+      <h2>Join LikhoHub</h2>
+      <p class="sub">Create your free account today</p>
+      <div class="fg">
+        <label>Full Name</label>
+        <input type="text" id="rName" placeholder="Your name">
+        <div class="ferr" id="rNameE">Min. 2 characters required</div>
+      </div>
+      <div class="fg">
+        <label>Email</label>
+        <input type="email" id="rEmail" placeholder="you@email.com">
+        <div class="ferr" id="rEmailE">Enter a valid email</div>
+      </div>
+      <div class="fg">
+        <label>Password</label>
+        <input type="password" id="rPass" placeholder="Min. 6 characters">
+        <div class="ferr" id="rPassE">Min. 6 characters required</div>
+      </div>
+      <div class="fg">
+        <label>Confirm Password</label>
+        <input type="password" id="rConf" placeholder="Repeat password">
+        <div class="ferr" id="rConfE">Passwords do not match</div>
+      </div>
+      <button class="sbtn" id="regBtn" onclick="doRegister()">Create Account →</button>
+      <div class="sw">Have an account? <a onclick="go('login')">Log in</a></div>
+    </div>
+  </div>
+</div>
+
+<!-- WRITE -->
+<div class="page" id="pg-write">
+  <div class="write-wrap">
+    <h2>✍ New Post</h2>
+    <div class="write-card">
+      <div class="fg">
+        <label>Title *</label>
+        <input type="text" id="wTitle" placeholder="Enter a catchy title…">
+        <div class="ferr" id="wTitleE">Min. 5 characters required</div>
+      </div>
+      <div class="fg">
+        <label>Category</label>
+        <div class="pills" id="pillBox">
+          <div class="pill sel" onclick="pickCat(this)" data-v="General">General</div>
+          <div class="pill" onclick="pickCat(this)" data-v="Technology">Technology</div>
+          <div class="pill" onclick="pickCat(this)" data-v="Lifestyle">Lifestyle</div>
+          <div class="pill" onclick="pickCat(this)" data-v="Travel">Travel</div>
+          <div class="pill" onclick="pickCat(this)" data-v="Food">Food</div>
+          <div class="pill" onclick="pickCat(this)" data-v="Health">Health</div>
+          <div class="pill" onclick="pickCat(this)" data-v="Finance">Finance</div>
+        </div>
+      </div>
+      <div class="fg">
+        <label>Your Story *</label>
+        <textarea id="wContent" placeholder="Share your thoughts with the world…"></textarea>
+        <div class="ferr" id="wContentE">Min. 20 characters required</div>
+      </div>
+      <button class="sbtn" id="writeBtn" onclick="doWrite()">Publish Post 🚀</button>
+    </div>
+  </div>
+</div>
+
+<!-- DETAIL -->
+<div class="page" id="pg-detail">
+  <div class="detail-wrap">
+    <button class="bk" onclick="go('home')">← Back to Stories</button>
+    <span class="det-cat" id="dCat"></span>
+    <h1 class="det-title" id="dTitle"></h1>
+    <div class="det-meta">
+      <div class="av-det" id="dAv"></div>
+      <div>
+        <div id="dAuthor" style="font-weight:600;color:#1c1c1c;font-size:.9rem"></div>
+        <div id="dDate"></div>
+      </div>
+    </div>
+    <div class="det-banner" id="dBanner"><div class="bl" id="dBL"></div></div>
+    <div class="det-body" id="dBody"></div>
+    <div class="det-like-row">
+      <button class="like-btn-det" id="detLikeBtn" onclick="toggleLike()">
+        <span id="detLikeIcon">♡</span> Like
+      </button>
+      <span class="like-count" id="detLikeCount">0 likes</span>
+      <button class="del-btn-det" id="detDeleteBtn" onclick="deleteCurrentPost()">🗑 Delete Post</button>
+    </div>
+    <div class="cmt-sec">
+      <h3 id="cmtTitle">Comments (0)</h3>
+      <div class="cmt-form">
+        <textarea id="cmtInput" placeholder="Share your thoughts…"></textarea><br>
+        <button class="cmt-sbtn" onclick="addCmt()">Post Comment</button>
+      </div>
+      <div id="cmtList"></div>
+    </div>
+  </div>
+</div>
+
+<!-- PROFILE -->
+<div class="page" id="pg-profile">
+  <div class="profile-wrap">
+    <div class="profile-header">
+      <div class="profile-av" id="profAv">U</div>
+      <div class="profile-info">
+        <h2 id="profName">User Name</h2>
+        <p id="profEmail">user@email.com</p>
+        <div class="profile-stats">
+          <div class="pstat">
+            <div class="pstat-val" id="profPostCount">0</div>
+            <div class="pstat-lbl">Posts</div>
+          </div>
+          <div class="pstat">
+            <div class="pstat-val" id="profLikeCount">0</div>
+            <div class="pstat-lbl">Liked</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="profile-tabs">
+      <button class="ptab active" onclick="switchTab('uploads',this)">📝 My Posts</button>
+      <button class="ptab" onclick="switchTab('liked',this)">♥ Liked Posts</button>
+    </div>
+    <div class="profile-section active" id="tab-uploads">
+      <div class="profile-grid" id="profPostsGrid"></div>
+    </div>
+    <div class="profile-section" id="tab-liked">
+      <div class="profile-grid" id="profLikedGrid"></div>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div class="footer-logo">Likho<span>Hub</span></div>
+        <p>A place to share ideas, stories, and thoughts that matter. Write freely. Read deeply.</p>
+        <div class="footer-socials">
+          <a href="#" title="Twitter">𝕏</a>
+          <a href="#" title="Instagram">📸</a>
+          <a href="#" title="LinkedIn">💼</a>
+          <a href="#" title="RSS">📡</a>
+        </div>
+      </div>
+      <div class="footer-links">
+        <div class="fl-col">
+          <h4>Explore</h4>
+          <a onclick="go('home')">Home</a>
+          <a onclick="go('home')">Technology</a>
+          <a onclick="go('home')">Lifestyle</a>
+          <a onclick="go('home')">Travel</a>
+          <a onclick="go('home')">Food</a>
+        </div>
+        <div class="fl-col">
+          <h4>Account</h4>
+          <a onclick="go('login')">Login</a>
+          <a onclick="go('register')">Sign Up</a>
+          <a onclick="go('write')">Write a Post</a>
+          <a onclick="go('profile')">My Profile</a>
+        </div>
+        <div class="fl-col">
+          <h4>About</h4>
+          <a href="#">About Us</a>
+          <a href="#">Privacy Policy</a>
+          <a href="#">Terms of Use</a>
+          <a href="#">Contact</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2025 LikhoHub. Made with ❤️ for writers everywhere.</span>
+      <span>Built with HTML · CSS · PHP · MySQL</span>
+    </div>
+  </div>
+</footer>
+
+<script src="index.js"></script>
+</body>
+</html>
