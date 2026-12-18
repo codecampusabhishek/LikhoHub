@@ -1,0 +1,3 @@
+<?php
+$message = ;
+echo $message;
