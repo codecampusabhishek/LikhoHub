@@ -1,3 +1,3 @@
 <?php
-$message = ;
+$message = "Ci Test successful";
 echo $message;
